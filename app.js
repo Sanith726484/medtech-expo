@@ -10,7 +10,7 @@ const INNOVATIONS = [
     trl: 'TRL-6 • Pilot Ready',
     title: 'AegisBio Edge-ECG Triage',
     summary: 'Single-lead wearable patch running a quantized 1D-CNN on Cortex-M33 to detect AFib and PVCs in under 12 ms offline.',
-    metrics: ['99.2% F1', '<12 ms Edge', '$38 BOM'],
+    metrics: ['99.2% F1', '<12 ms Edge', '₹3,200 BOM'],
     problem: 'Rural clinics and ambulances face 15–40 minute delays waiting for specialist ECG reads during acute cardiac events.',
     solution: 'Custom 24-bit ADS1292R analog front-end paired with an on-chip TinyML classifier that flags arrhythmias locally and syncs FHIR alerts.',
     specs: [
