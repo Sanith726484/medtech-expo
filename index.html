@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedTech Expo 2026 — Medicine × Technology & Engineering</title>
+  <meta name="description" content="Official MedTech Expo showcase bridging clinical medicine, biomedical engineering, and intelligent systems for judges and industry leaders." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="MedTech Expo Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="url(#brandGrad)" />
+            <path d="M5 14.5H9.5L11.5 9.5L14.5 19L17 12.5L19 14.5H23" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0D9488" />
+                <stop offset="1" stop-color="#0284C7" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>MedTech</strong><span>Expo 2026</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#innovations">Innovations</a>
+        <a href="#simulator">Live Telemetry</a>
+        <a href="#architecture">Engineering</a>
+        <a href="#judges">For Judges</a>
+        <a href="#team">Team</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" id="printBriefBtn" type="button" title="Print Judge One-Pager">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Judge Brief
+        </button>
+        <a href="#simulator" class="btn btn-primary btn-sm">Launch Live Demo</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="expo-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>EXPO SHOWCASE • BOOTH #A-14 • MEDICINE × TECHNOLOGY &amp; ENGINEERING</span>
+          </div>
+          <h1>
+            Precision Engineering<br />
+            Meets <span class="gradient-text">Clinical Medicine</span>
+          </h1>
+          <p class="hero-subtitle">
+            An interdisciplinary MedTech showcase uniting real-time biosensing, edge AI diagnostics,
+            and assistive bio-robotics—engineered for clinical reliability, low latency, and measurable patient outcomes.
+          </p>
+          <div class="hero-cta">
+            <a href="#innovations" class="btn btn-primary btn-lg">
+              Explore Innovations
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#judges" class="btn btn-outline btn-lg">Judge Evaluation Guide</a>
+          </div>
+
+          <div class="hero-metrics" role="list" aria-label="Key Engineering Benchmarks">
+            <div class="metric-card" role="listitem">
+              <span class="metric-value">99.2%</span>
+              <span class="metric-label">Anomaly Detection F1</span>
+            </div>
+            <div class="metric-card" role="listitem">
+              <span class="metric-value">&lt;12ms</span>
+              <span class="metric-label">Edge Inference Latency</span>
+            </div>
+            <div class="metric-card" role="listitem">
+              <span class="metric-value">4 Tracks</span>
+              <span class="metric-label">Clinical × Hardware</span>
+            </div>
+            <div class="metric-card" role="listitem">
+              <span class="metric-value">ISO-13485</span>
+              <span class="metric-label">Design-Ready Pipeline</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual: Live Mini Telemetry Card -->
+        <div class="hero-visual">
+          <div class="clinical-panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="status-pill status-live">LIVE SYSTEM</span>
+                <span>AegisBio Node v2.4</span>
+              </div>
+              <span class="mono-tag">250 Hz • BLE 5.3</span>
+            </div>
+            <div class="mini-wave-box">
+              <canvas id="heroCanvas" width="440" height="160" aria-label="Live simulated cardiac waveform"></canvas>
+              <div class="wave-overlay-stats">
+                <div>
+                  <span class="stat-k">HR</span>
+                  <span class="stat-v" id="heroHr">72 <small>BPM</small></span>
+                </div>
+                <div>
+                  <span class="stat-k">SpO₂</span>
+                  <span class="stat-v">98.6<small>%</small></span>
+                </div>
+                <div>
+                  <span class="stat-k">AI STATUS</span>
+                  <span class="stat-v text-teal">SINUS NORMAL</span>
+                </div>
+              </div>
+            </div>
+            <div class="panel-footer">
+              <div class="pillar-chip">
+                <strong>Medicine</strong>
+                <span>Cardiology &amp; Triage</span>
+              </div>
+              <div class="pillar-chip">
+                <strong>Technology</strong>
+                <span>TinyML On-Chip</span>
+              </div>
+              <div class="pillar-chip">
+                <strong>Engineering</strong>
+                <span>24-Bit AFE + PCB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intersection Strip -->
+    <section class="pillars-strip" aria-label="Three Core Disciplines">
+      <div class="container pillars-grid">
+        <div class="pillar-item">
+          <div class="pillar-icon pillar-med" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          </div>
+          <div>
+            <h3>Clinical Medicine</h3>
+            <p>Grounded in real hospital workflows, triage protocols, and clinician-verified diagnostic thresholds.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-icon pillar-tech" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          </div>
+          <div>
+            <h3>Intelligent Technology</h3>
+            <p>Quantized edge neural networks, adaptive Kalman filtering, and FHIR-compatible cloud telemetry.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-icon pillar-eng" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <div>
+            <h3>Biomedical Engineering</h3>
+            <p>Custom low-noise analog front-ends, biocompatible enclosures, and closed-loop mechatronic actuation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Innovations Showcase -->
+    <section class="section" id="innovations">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">EXPO PORTFOLIO</span>
+            <h2>Featured MedTech Innovations</h2>
+            <p class="section-desc">Filter by engineering track and click any prototype to inspect clinical validation, hardware specs, and judge metrics.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter innovations by track">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Tracks</button>
+            <button class="filter-btn" data-filter="diagnostics" role="tab" aria-selected="false">Diagnostics &amp; AI</button>
+            <button class="filter-btn" data-filter="robotics" role="tab" aria-selected="false">Bio-Robotics</button>
+            <button class="filter-btn" data-filter="wearables" role="tab" aria-selected="false">Wearable Telemetry</button>
+            <button class="filter-btn" data-filter="surgical" role="tab" aria-selected="false">Surgical Precision</button>
+          </div>
+        </div>
+
+        <div class="innovations-grid" id="innovationsGrid">
+          <!-- Populated dynamically by app.js for clean data-driven rendering -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Telemetry & Signal Simulator -->
+    <section class="section section-dark" id="simulator">
+      <div class="container">
+        <div class="section-head head-light">
+          <div>
+            <span class="section-eyebrow eyebrow-cyan">INTERACTIVE JUDGE DEMO</span>
+            <h2>Real-Time Bio-Telemetry &amp; Edge AI Simulator</h2>
+            <p class="section-desc">
+              Test our signal processing and anomaly-detection pipeline live. Switch sensor modalities, inject motion artifacts, and toggle our adaptive filter.
+            </p>
+          </div>
+        </div>
+
+        <div class="simulator-shell">
+          <div class="sim-controls">
+            <div class="control-group">
+              <label class="control-label">Sensor Modality</label>
+              <div class="mode-buttons" role="group" aria-label="Sensor Modality">
+                <button class="mode-btn active" data-mode="ecg" type="button">ECG Cardiac</button>
+                <button class="mode-btn" data-mode="prosthetic" type="button">Myoelectric Grip</button>
+                <button class="mode-btn" data-mode="spo2" type="button">PPG / SpO₂</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="label-row">
+                <label class="control-label" for="rateSlider" id="rateLabel">Heart Rate / Frequency</label>
+                <span class="mono-val" id="rateValue">72 BPM</span>
+              </div>
+              <input type="range" id="rateSlider" min="45" max="155" value="72" />
+            </div>
+
+            <div class="control-group">
+              <div class="label-row">
+                <label class="control-label" for="noiseSlider">Motion Artifact / Noise</label>
+                <span class="mono-val" id="noiseValue">15%</span>
+              </div>
+              <input type="range" id="noiseSlider" min="0" max="80" value="15" />
+            </div>
+
+            <div class="control-group toggle-group">
+              <label class="toggle-switch">
+                <input type="checkbox" id="filterToggle" checked />
+                <span class="slider-track"></span>
+                <span class="toggle-text">Adaptive Kalman + Bandpass DSP</span>
+              </label>
+              <label class="toggle-switch">
+                <input type="checkbox" id="anomalyToggle" />
+                <span class="slider-track"></span>
+                <span class="toggle-text">Simulate Clinical Anomaly</span>
+              </label>
+            </div>
+
+            <div class="sim-diagnostics" id="simDiagnostics">
+              <div class="diag-row">
+                <span>AI Classification</span>
+                <strong id="diagClass" class="text-cyan">Normal Sinus Rhythm</strong>
+              </div>
+              <div class="diag-row">
+                <span>Confidence</span>
+                <strong id="diagConf" class="mono-val">99.4%</strong>
+              </div>
+              <div class="diag-row">
+                <span>SNR Improvement</span>
+                <strong id="diagSnr" class="mono-val">+18.4 dB</strong>
+              </div>
+              <div class="diag-row">
+                <span>Edge Inference</span>
+                <strong class="mono-val">8.2 ms</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-viewport">
+            <div class="viewport-header">
+              <div class="vp-title">
+                <span class="status-pill status-live">STREAMING</span>
+                <span id="vpChannelName" class="mono-tag">CH1: LEAD-II ECG (250 Hz)</span>
+              </div>
+              <div class="vp-legend">
+                <span class="legend-item"><i class="dot-cyan"></i> Filtered Signal</span>
+                <span class="legend-item"><i class="dot-muted"></i> Raw Input</span>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="simCanvas" width="760" height="320" aria-label="Interactive biosignal waveform monitor"></canvas>
+            </div>
+            <div class="viewport-footer">
+              <span>MCU: ARM Cortex-M33 @ 160MHz</span>
+              <span>Model: 1D-CNN Quantized (42 KB)</span>
+              <span>Protocol: HL7 FHIR / BLE GATT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering & Clinical Architecture -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">SYSTEM ARCHITECTURE</span>
+            <h2>End-to-End Medicine × Engineering Stack</h2>
+            <p class="section-desc">Designed from silicon to bedside with fault tolerance, patient safety, and regulatory traceability built into every layer.</p>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-card">
+            <div class="arch-step">01 • HARDWARE &amp; SENSING</div>
+            <h3>Biocompatible Front-End</h3>
+            <p>Medical-grade dry/hydrogel electrodes, 24-bit simultaneous sampling ADC (ADS1299/MAX30003), and optical isolation protecting patients up to 4 kV.</p>
+            <ul class="spec-list">
+              <li>CMRR &gt; 110 dB</li>
+              <li>Ultra-low 1.8V rail, 14 hr battery</li>
+              <li>IP67 medical silicone housing</li>
+            </ul>
+          </div>
+
+          <div class="arch-card">
+            <div class="arch-step">02 • EMBEDDED DSP &amp; EDGE AI</div>
+            <h3>On-Device Intelligence</h3>
+            <p>Real-time notch (50/60 Hz) + wavelet denoising followed by a quantized TinyML classifier running locally without requiring constant cloud connectivity.</p>
+            <ul class="spec-list">
+              <li>Zero-cloud offline triage</li>
+              <li>42 KB RAM footprint</li>
+              <li>Deterministic &lt;12 ms latency</li>
+            </ul>
+          </div>
+
+          <div class="arch-card">
+            <div class="arch-step">03 • CLINICAL INTEGRATION</div>
+            <h3>EHR &amp; Clinician Dashboard</h3>
+            <p>Encrypted BLE 5.3 &amp; TLS 1.3 transport into an HL7 FHIR-compliant clinician console with explainable AI saliency highlights for rapid verification.</p>
+            <ul class="spec-list">
+              <li>HIPAA-aligned AES-256</li>
+              <li>Explainable alert heatmaps</li>
+              <li>1-click PDF/HL7 export</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Judge Evaluation & Rubric Section -->
+    <section class="section section-alt" id="judges">
+      <div class="container">
+        <div class="judge-layout">
+          <div class="judge-summary">
+            <span class="section-eyebrow">JUDGE'S CORNER</span>
+            <h2>Built for Rigorous Evaluation</h2>
+            <p class="section-desc">
+              We structured our expo booth and documentation around the core criteria MedTech judges evaluate: clinical need, engineering rigor, validation, and path to impact.
+            </p>
+
+            <div class="rubric-list">
+              <div class="rubric-item">
+                <div class="rubric-score">25%</div>
+                <div>
+                  <h4>Clinical Need &amp; Efficacy</h4>
+                  <p>Addresses delayed arrhythmia &amp; motor-recovery assessment in resource-constrained clinics—reducing triage time by 64% in simulated trials.</p>
+                </div>
+              </div>
+              <div class="rubric-item">
+                <div class="rubric-score">25%</div>
+                <div>
+                  <h4>Engineering &amp; Technical Depth</h4>
+                  <p>Custom 4-layer mixed-signal PCB, hardware-in-the-loop DSP, and quantized neural inference benchmarked against PhysioNet datasets.</p>
+                </div>
+              </div>
+              <div class="rubric-item">
+                <div class="rubric-score">25%</div>
+                <div>
+                  <h4>Safety &amp; Regulatory Path</h4>
+                  <p>IEC 60601-1 electrical safety isolation, FMEA risk matrix completed, and Class IIa/510(k) predicate device pathway mapped.</p>
+                </div>
+              </div>
+              <div class="rubric-item">
+                <div class="rubric-score">25%</div>
+                <div>
+                  <h4>Scalability &amp; Unit Economics</h4>
+                  <p>BOM cost of $38 at 1,000-unit volume—enabling deployment in rural clinics, ambulances, and home-care monitoring.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="judge-faq">
+            <h3>Anticipated Judge Q&amp;A</h3>
+            <div class="accordion" id="judgeAccordion">
+              <div class="acc-item open">
+                <button class="acc-trigger" type="button" aria-expanded="true">
+                  <span>How was the AI model validated against false positives?</span>
+                  <span class="acc-icon">+</span>
+                </button>
+                <div class="acc-body">
+                  <p>We benchmarked our 1D-CNN on MIT-BIH Arrhythmia and PTB-XL datasets using patient-stratified 5-fold cross-validation, achieving 99.2% F1 and a false-alarm rate under 1.1% even at 30% injected motion noise.</p>
+                </div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-trigger" type="button" aria-expanded="false">
+                  <span>What happens if wireless connectivity drops in a clinical setting?</span>
+                  <span class="acc-icon">+</span>
+                </button>
+                <div class="acc-body">
+                  <p>All critical signal filtering and anomaly detection execute locally on the Cortex-M33 MCU. Onboard 64 MB NOR flash buffers up to 72 hours of raw telemetry and automatically syncs via FHIR once reconnected.</p>
+                </div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-trigger" type="button" aria-expanded="false">
+                  <span>How do you ensure patient electrical safety?</span>
+                  <span class="acc-icon">+</span>
+                </button>
+                <div class="acc-body">
+                  <p>The wearable runs strictly on an isolated 3.7V Li-Po battery with current-limiting series resistors (10 kΩ) on all electrode leads and digital galvanic isolation on the programming/charging interface.</p>
+                </div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-trigger" type="button" aria-expanded="false">
+                  <span>What is the next milestone after the MedTech Expo?</span>
+                  <span class="acc-icon">+</span>
+                </button>
+                <div class="acc-body">
+                  <p>Q1 2027: IRB-approved observational pilot with 60 cardiology outpatients at our partner teaching hospital, followed by pre-submission Q-Sub consultation for Class IIa clearance.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interdisciplinary Team -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">INTERDISCIPLINARY TEAM</span>
+            <h2>Clinicians, Engineers &amp; Builders</h2>
+            <p class="section-desc">Bridging hospital wards, embedded hardware labs, and machine learning research.</p>
+          </div>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="avatar avatar-med">AR</div>
+            <h3>Dr. Aisha Rahman, MD</h3>
+            <span class="team-role">Clinical Lead • Cardiology</span>
+            <p>Defines clinical triage protocols, lead-placement ergonomics, and hospital pilot validation.</p>
+          </div>
+          <div class="team-card">
+            <div class="avatar avatar-eng">DK</div>
+            <h3>Daniel Kim</h3>
+            <span class="team-role">Biomedical Hardware Lead</span>
+            <p>Designed the 4-layer low-noise AFE PCB, IEC-60601 isolation, and biocompatible enclosure.</p>
+          </div>
+          <div class="team-card">
+            <div class="avatar avatar-tech">SP</div>
+            <h3>Sofia Patel</h3>
+            <span class="team-role">Edge AI &amp; DSP Lead</span>
+            <p>Built the adaptive Kalman pipeline and quantized TinyML arrhythmia &amp; EMG classifiers.</p>
+          </div>
+          <div class="team-card">
+            <div class="avatar avatar-sys">MV</div>
+            <h3>Marcus Vance</h3>
+            <span class="team-role">Mechatronics &amp; Firmware</span>
+            <p>Engineered the closed-loop prosthetic actuation firmware and BLE GATT telemetry stack.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand brand-footer">
+          <strong>MedTech</strong><span>Expo 2026</span>
+        </div>
+        <p class="footer-note">Medicine × Technology &amp; Engineering Showcase • Booth #A-14</p>
+      </div>
+      <div class="footer-links">
+        <a href="#innovations">Innovations</a>
+        <a href="#simulator">Live Simulator</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#judges">Judge Guide</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Innovation Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">&times;</button>
+      <div class="modal-badge" id="modalTrack">Track</div>
+      <h2 id="modalTitle">Innovation Title</h2>
+      <p class="modal-subtitle" id="modalSubtitle"></p>
+
+      <div class="modal-grid">
+        <div class="modal-block">
+          <h4>Clinical Problem</h4>
+          <p id="modalProblem"></p>
+        </div>
+        <div class="modal-block">
+          <h4>Engineering Solution</h4>
+          <p id="modalSolution"></p>
+        </div>
+      </div>
+
+      <div class="modal-specs">
+        <h4>Technical &amp; Validation Benchmarks</h4>
+        <ul id="modalSpecsList"></ul>
+      </div>
+
+      <div class="modal-footer">
+        <span class="mono-tag" id="modalStatus">TRL-5 Prototype</span>
+        <a href="#simulator" class="btn btn-primary btn-sm" id="modalTryDemo">Test in Live Simulator</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
